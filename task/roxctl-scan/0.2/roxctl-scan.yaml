@@ -227,6 +227,8 @@ spec:
             arch=$(basename "$rox_file" | sed 's/rox-output-//;s/.json//')
             #STONEINTG-1878 quickfix, create more robust solution
             sed -E -i 's/%!(.)\(MISSING\)/%\1/g; s/%!\(NOVERB\)/%/g' "$rox_file"
+            #STONEINTG-1899 Preserve valid backslashs in the JSON output, otherwise jq will fail to parse the file
+            sed -i -e 's/\\(/\\\\(/g'  -e 's/)""/)\\\""/' "$rox_file"
             jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" | tee "/tekton/home/pre-parsed-rox-output-${arch}.json"
             jq '{roxctl_new: .}' "/tekton/home/pre-parsed-rox-output-${arch}.json" > "/tekton/home/parsed-rox-output-${arch}.json"
             jq -f /parse_acs_to_rhsa.jq "/tekton/home/pre-parsed-rox-output-${arch}.json" >> "/tekton/home/rhsas.json" || true
