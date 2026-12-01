@@ -93,9 +93,9 @@ spec:
       image: registry.redhat.io/advanced-cluster-security/rhacs-roxctl-rhel9@sha256:98f01d623e119acbbc211bdeb36192b619969aa149d9c66bab8034eeef84c861
       computeResources:
         limits:
-          memory: 64Mi
+          memory: 128Mi
         requests:
-          memory: 64Mi
+          memory: 128Mi
           cpu: 50m
       volumeMounts:
         - name: token-vol
@@ -153,9 +153,9 @@ spec:
       image: registry.redhat.io/advanced-cluster-security/rhacs-roxctl-rhel9@sha256:98f01d623e119acbbc211bdeb36192b619969aa149d9c66bab8034eeef84c861
       computeResources:
         limits:
-          memory: 64Mi
+          memory: 128Mi
         requests:
-          memory: 64Mi
+          memory: 128Mi
           cpu: 50m
       env:
         - name: HOME
@@ -220,9 +220,9 @@ spec:
       image: quay.io/konflux-ci/konflux-test:v1.5.10@sha256:2f9960d60c0e4aa0c2fba42b147736fab5bd11644577cff60ec4255a392be252
       computeResources:
         limits:
-          memory: 64Mi
+          memory: 128Mi
         requests:
-          memory: 64Mi
+          memory: 128Mi
           cpu: 50m
       env:
         - name: IMAGE_URL
@@ -277,9 +277,9 @@ spec:
       image: quay.io/konflux-ci/task-runner:4.0.0@sha256:ab7440e1101af1ff0418e16badede2f1590664d3189099030bf3f782371bd9da
       computeResources:
         limits:
-          memory: 64Mi
+          memory: 128Mi
         requests:
-          memory: 64Mi
+          memory: 128Mi
           cpu: 50m
       workingDir: /tekton/home
       env:
@@ -441,9 +441,9 @@ spec:
       image: quay.io/konflux-ci/konflux-test:v1.5.10@sha256:2f9960d60c0e4aa0c2fba42b147736fab5bd11644577cff60ec4255a392be252
       computeResources:
         limits:
-          memory: 64Mi
+          memory: 128Mi
         requests:
-          memory: 64Mi
+          memory: 128Mi
           cpu: 50m
       workingDir: /tekton/home
       script: |

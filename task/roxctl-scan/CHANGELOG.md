@@ -10,8 +10,8 @@
   `limits.cpu`). `get-image-manifests` mem req→`512Mi` (match existing lim;
   keep `100m` CPU). `conftest-vulnerabilities` mem req→`2Gi` (match existing
   lim; keep `100m` CPU) — retain configured headroom; fleet P95 is far below
-  these lims but policy requires req=lim. Bare steps get P95+5% floors
-  `64Mi`/`50m`. Analyzer date 2026-12-01.
+  these lims but policy requires req=lim. Bare steps use `128Mi`/`50m` (above P95; covers ~96MB analyzer peaks).
+  Analyzer date 2026-12-01.
 
 ## 0.1.2
 
@@ -19,7 +19,7 @@
 
 - Same KONFLUX-14352 mem req=lim alignment as 0.2.1 for shared steps
   (`get-image-manifests` `512Mi`/`100m`, `conftest-vulnerabilities` `2Gi`/`100m`,
-  bare steps `64Mi`/`50m`). No `get-rhsas` in 0.1. Analyzer date 2026-12-01.
+  bare steps `128Mi`/`50m`). No `get-rhsas` in 0.1. Analyzer date 2026-12-01.
 
 ## 0.2
 
