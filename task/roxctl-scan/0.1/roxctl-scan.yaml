@@ -4,7 +4,7 @@ kind: Task
 metadata:
   name: roxctl-scan
   labels:
-    app.kubernetes.io/version: "0.1.1"
+    app.kubernetes.io/version: "0.1.2"
   annotations:
     tekton.dev/pipelines.minVersion: "0.12.1"
     tekton.dev/tags: "konflux"
@@ -82,6 +82,12 @@ spec:
     - name: exchange-service-account-token
       workingDir: /tekton/home
       image: registry.redhat.io/advanced-cluster-security/rhacs-roxctl-rhel9@sha256:98f01d623e119acbbc211bdeb36192b619969aa149d9c66bab8034eeef84c861
+      computeResources:
+        limits:
+          memory: 128Mi
+        requests:
+          memory: 128Mi
+          cpu: 50m
       volumeMounts:
         - name: token-vol
           mountPath: /service-account-token
@@ -99,7 +105,7 @@ spec:
         limits:
           memory: 512Mi
         requests:
-          memory: 256Mi
+          memory: 512Mi
           cpu: 100m
       env:
         - name: IMAGE_URL
@@ -136,6 +142,12 @@ spec:
         fi
     - name: rox-image-scan
       image: registry.redhat.io/advanced-cluster-security/rhacs-roxctl-rhel9@sha256:98f01d623e119acbbc211bdeb36192b619969aa149d9c66bab8034eeef84c861
+      computeResources:
+        limits:
+          memory: 128Mi
+        requests:
+          memory: 128Mi
+          cpu: 50m
       env:
         - name: HOME
           value: /tekton/home
@@ -195,6 +207,12 @@ spec:
         fi
     - name: proccess-output
       image: quay.io/konflux-ci/konflux-test:v1.5.10@sha256:2f9960d60c0e4aa0c2fba42b147736fab5bd11644577cff60ec4255a392be252
+      computeResources:
+        limits:
+          memory: 128Mi
+        requests:
+          memory: 128Mi
+          cpu: 50m
       env:
         - name: IMAGE_URL
           value: $(params.image-url)
@@ -243,6 +261,12 @@ spec:
         cat /tekton/home/images-processed.json | tee $(results.IMAGES_PROCESSED.path)
     - name: oci-attach-report
       image: quay.io/konflux-ci/task-runner:4.0.0@sha256:ab7440e1101af1ff0418e16badede2f1590664d3189099030bf3f782371bd9da
+      computeResources:
+        limits:
+          memory: 128Mi
+        requests:
+          memory: 128Mi
+          cpu: 50m
       workingDir: /tekton/home
       env:
         - name: IMAGE_URL
@@ -316,7 +340,7 @@ spec:
         limits:
           memory: 2Gi
         requests:
-          memory: 256Mi
+          memory: 2Gi
           cpu: 100m
       securityContext:
         capabilities:
