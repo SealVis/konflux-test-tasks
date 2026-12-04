@@ -2,6 +2,29 @@
 
 <!-- Format guidelines: https://keepachangelog.com/en/1.1.0/#how -->
 
+## 0.3.7
+
+### Fixed
+
+- Drop `limits.cpu` on all steps for KONFLUX-14352 / KONFLUX-14369 policy compliance (`requests.cpu` unchanged).
+
+## 0.3.6
+
+### Fixed
+
+- Normalize Konflux node-pool suffixes in `image-arch` before selecting an OCI
+  manifest. A scheduling label such as `linux-m2xlarge/arm64` is treated as
+  `linux/arm64`, so the scan matches the image manifest.
+
+## 0.3.5
+
+### Added
+
+- Scan Linux, Windows, and macOS container images by retaining each manifest's
+  OCI operating system and architecture during platform selection and layer
+  extraction. The `image-arch` parameter now accepts full OCI platforms and
+  recognizes `mac`, `macos`, and `osx` as aliases for `darwin`.
+
 ## 0.3.4
 
 ### Added

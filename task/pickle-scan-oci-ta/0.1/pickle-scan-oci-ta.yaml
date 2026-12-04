@@ -7,7 +7,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: pickle, security, konflux
   labels:
-    app.kubernetes.io/version: 0.1.2
+    app.kubernetes.io/version: 0.1.3
 spec:
   description: Scans OCI artifacts and AI model files for malicious pickle
     files using picklescan. Uses trusted artifacts for source data. Pickle
@@ -72,12 +72,18 @@ spec:
         name: workdir
   steps:
     - name: use-trusted-artifact
-      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:77695f25dc63ae65760601ca60da23aa241ac9b05fd03b449539d4bc038237b9
+      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:96f3a46c3c7e95bd9fec4bdefaf1199f4e548a4917736453b13dfbfe0252fc24
       args:
         - use
         - $(params.SOURCE_ARTIFACT)=/var/workdir/source
+      computeResources:
+        limits:
+          memory: 3Gi
+        requests:
+          cpu: 50m
+          memory: 3Gi
     - name: fetch-extra-artifacts
-      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:77695f25dc63ae65760601ca60da23aa241ac9b05fd03b449539d4bc038237b9
+      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:96f3a46c3c7e95bd9fec4bdefaf1199f4e548a4917736453b13dfbfe0252fc24
       workingDir: /var/workdir
       env:
         - name: FETCH_EXTRA_ARTIFACTS
@@ -154,9 +160,9 @@ spec:
           memory: 2Gi
         requests:
           cpu: 100m
-          memory: 512Mi
+          memory: 2Gi
     - name: pickle-scan
-      image: quay.io/konflux-ci/konflux-test:v1.5.8@sha256:ce93e7ff1618deda40a66d90289d8fee1bf1ac151c06f1defd33d2a56dbd2b94
+      image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
       workingDir: /tekton/home
       env:
         - name: SOURCE_PATH
@@ -218,7 +224,6 @@ spec:
         fi
       computeResources:
         limits:
-          cpu: 800m
           memory: 2Gi
         requests:
           cpu: 800m
@@ -228,7 +233,7 @@ spec:
           add:
             - SETFCAP
     - name: oci-attach-report
-      image: quay.io/konflux-ci/task-runner:3.2.0@sha256:ba5789d2bc04146431e492083c67b86de26d5b17891dc27f67db850a397b66d3
+      image: quay.io/konflux-ci/task-runner:4.0.0@sha256:ab7440e1101af1ff0418e16badede2f1590664d3189099030bf3f782371bd9da
       workingDir: /tekton/home
       env:
         - name: SKIP_OCI_ATTACH_REPORT
@@ -266,13 +271,12 @@ spec:
           "picklescan-report.json:${MEDIA_TYPE}"
       computeResources:
         limits:
-          cpu: 100m
           memory: 256Mi
         requests:
           cpu: 100m
           memory: 256Mi
     - name: evaluate-policy
-      image: quay.io/konflux-ci/konflux-test:v1.5.8@sha256:ce93e7ff1618deda40a66d90289d8fee1bf1ac151c06f1defd33d2a56dbd2b94
+      image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
       workingDir: /tekton/home
       env:
         - name: IMAGE_URL
@@ -326,7 +330,6 @@ spec:
         echo '{"image": {"pullspec": "'"$IMAGE_URL"'", "digests": ["'"$IMAGE_DIGEST"'"]}}' | tee "$(results.IMAGES_PROCESSED.path)"
       computeResources:
         limits:
-          cpu: 100m
           memory: 256Mi
         requests:
           cpu: 100m

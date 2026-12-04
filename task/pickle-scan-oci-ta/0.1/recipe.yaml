@@ -29,7 +29,7 @@ additionalSteps:
   - at: 1
     name: fetch-extra-artifacts
     # Same pullspec as use-trusted-artifact (oras, select-oci-auth, retry, oras_opts.sh).
-    image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:77695f25dc63ae65760601ca60da23aa241ac9b05fd03b449539d4bc038237b9
+    image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:96f3a46c3c7e95bd9fec4bdefaf1199f4e548a4917736453b13dfbfe0252fc24
     workingDir: /var/workdir
     env:
       - name: FETCH_EXTRA_ARTIFACTS
@@ -106,4 +106,4 @@ additionalSteps:
         memory: 2Gi
       requests:
         cpu: 100m
-        memory: 512Mi
+        memory: 2Gi

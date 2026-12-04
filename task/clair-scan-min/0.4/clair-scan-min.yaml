@@ -6,7 +6,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: konflux
   labels:
-    app.kubernetes.io/version: 0.4.1
+    app.kubernetes.io/version: 0.4.2
   name: clair-scan-min
 spec:
   description: Scans container images for vulnerabilities using Clair, by comparing
@@ -57,7 +57,6 @@ spec:
   steps:
   - computeResources:
       limits:
-        cpu: 100m
         memory: 256Mi
       requests:
         cpu: 100m
@@ -67,7 +66,7 @@ spec:
       value: $(params.image-url)
     - name: IMAGE_DIGEST
       value: $(params.image-digest)
-    image: quay.io/konflux-ci/konflux-test:v1.5.8@sha256:ce93e7ff1618deda40a66d90289d8fee1bf1ac151c06f1defd33d2a56dbd2b94
+    image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
     name: get-image-manifests
     script: |
       #!/usr/bin/env bash
@@ -101,7 +100,6 @@ spec:
         - SETFCAP
   - computeResources:
       limits:
-        cpu: 100m
         memory: 512Mi
       requests:
         cpu: 100m
@@ -198,7 +196,6 @@ spec:
     workingDir: /tekton/home
   - computeResources:
       limits:
-        cpu: 100m
         memory: 256Mi
       requests:
         cpu: 100m
@@ -208,7 +205,7 @@ spec:
       value: $(params.skip-oci-attach-report)
     - name: IMAGE_URL
       value: $(params.image-url)
-    image: quay.io/konflux-ci/task-runner:3.2.0@sha256:ba5789d2bc04146431e492083c67b86de26d5b17891dc27f67db850a397b66d3
+    image: quay.io/konflux-ci/task-runner:4.0.0@sha256:ab7440e1101af1ff0418e16badede2f1590664d3189099030bf3f782371bd9da
     name: oci-attach-report
     script: |
       #!/usr/bin/env bash
@@ -262,12 +259,11 @@ spec:
     workingDir: /tekton/home
   - computeResources:
       limits:
-        cpu: 100m
         memory: 256Mi
       requests:
         cpu: 100m
         memory: 256Mi
-    image: quay.io/konflux-ci/konflux-test:v1.5.8@sha256:ce93e7ff1618deda40a66d90289d8fee1bf1ac151c06f1defd33d2a56dbd2b94
+    image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
     name: conftest-vulnerabilities
     script: |
       #!/usr/bin/env bash
